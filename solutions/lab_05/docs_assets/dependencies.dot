@@ -1,0 +1,35 @@
+digraph Dependencies {
+  graph [rankdir=TB, bgcolor="white", pad="0.16", nodesep="0.30", ranksep="0.48", splines=ortho, fontname="Liberation Sans", fontsize=12];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#4B5563", fontname="Liberation Sans", fontsize=9, margin="0.12,0.08"];
+  edge [color="#374151", arrowsize=0.7];
+  Main [label="__main__.py", fillcolor="#EFF6FF"];
+  CLI [label="cli.py\ninput / routing / output", fillcolor="#EFF6FF"];
+  Commands [label="commands/*\nstudents / labs / submissions\nreports / data / analytics", fillcolor="#F0FDF4"];
+  Course [label="course.py\nCourse service", fillcolor="#F0FDF4"];
+  Models [label="models.py\nStudent / Laboratory / Submission"];
+  Journal [label="journal.py\nevents / iterators / views"];
+  Storage [label="storage.py\nJSON / atomic save"];
+  Transactions [label="transactions.py\nsnapshot / rollback"];
+  Exceptions [label="exceptions.py"];
+  Utils [label="utils.py\nlogging decorator"];
+  Tests [label="tests/*\nunit tests", fillcolor="#FFF7ED"];
+  Main -> CLI;
+  CLI -> Commands;
+  CLI -> Course;
+  CLI -> Storage;
+  CLI -> Transactions;
+  Commands -> Course;
+  Commands -> Models;
+  Commands -> Journal;
+  Commands -> Storage;
+  Storage -> Course;
+  Storage -> Models;
+  Storage -> Journal;
+  Course -> Models;
+  Course -> Journal;
+  Course -> Exceptions;
+  Course -> Utils;
+  Transactions -> Course;
+  Tests -> Models [style=dashed];
+  Tests -> Course [style=dashed];
+}

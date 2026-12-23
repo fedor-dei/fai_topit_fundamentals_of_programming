@@ -1,0 +1,28 @@
+digraph Classes {
+  graph [rankdir=TB, bgcolor="white", pad="0.16", nodesep="0.28", ranksep="0.42", splines=ortho, fontname="Liberation Sans", fontsize=12];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#4B5563", fontname="Liberation Sans", fontsize=9, margin="0.10,0.07"];
+  edge [color="#374151", fontname="Liberation Sans", fontsize=8, arrowsize=0.7];
+  Course [label="Course\nstudents: dict\nlaboratories: dict\nsubmit / reports / snapshots", fillcolor="#EFF6FF"];
+  Student [label="Student\nidentity / group / activity\nsubmissions / average_score", fillcolor="#EFF6FF"];
+  Laboratory [label="Laboratory\ntitle / deadline / tags\nmax_score", fillcolor="#EFF6FF"];
+  Submission [label="Submission\nattempt / score / status\nsubmitted_at / comment", fillcolor="#EFF6FF"];
+  CourseJournal [label="CourseJournal\nordered event collection", fillcolor="#F0FDF4"];
+  CourseEvent [label="CourseEvent (abstract)\ncreated_at / student_id / describe", fillcolor="#F0FDF4"];
+  SubmissionEvent [label="SubmissionEvent"];
+  StatusEvent [label="SubmissionStatusEvent"];
+  StudentEvent [label="StudentEvent"];
+  OtherEvents [label="AttendanceEvent\nCommentEvent / DeadlineEvent"];
+  Transaction [label="CourseTransaction\nsnapshot / rollback", fillcolor="#FFF7ED"];
+  Course -> Student [label="0..*", dir=both, arrowtail=odiamond, arrowhead=none];
+  Course -> Laboratory [label="0..*", dir=both, arrowtail=odiamond, arrowhead=none];
+  Student -> Submission [label="0..*", dir=both, arrowtail=diamond, arrowhead=none];
+  Course -> CourseJournal [label="1", dir=both, arrowtail=odiamond, arrowhead=none];
+  CourseJournal -> CourseEvent [label="0..*", dir=both, arrowtail=odiamond, arrowhead=none];
+  CourseEvent -> SubmissionEvent [arrowhead=empty];
+  CourseEvent -> StatusEvent [arrowhead=empty];
+  CourseEvent -> StudentEvent [arrowhead=empty];
+  CourseEvent -> OtherEvents [arrowhead=empty];
+  Transaction -> Course [style=dashed, label="transactional control"];
+  {rank=same; Student; Laboratory; CourseJournal}
+  {rank=same; Submission; CourseEvent; Transaction}
+}
