@@ -181,9 +181,7 @@ def course_from_dict(data: dict[str, Any]) -> Course:
             )
             student.add_submission(submission)
 
-    # В старых сохранениях событие регистрации могло отсутствовать или
-    # дублироваться из-за прежнего алгоритма загрузки. Нормализуем только
-    # события регистрации, сохраняя порядок остальных событий журнала.
+    # Нормализуем события регистрации, сохраняя порядок остальных событий журнала.
     registered_ids: set[str] = set()
     if "journal" in data:
         for event_data in data.get("journal", []):
